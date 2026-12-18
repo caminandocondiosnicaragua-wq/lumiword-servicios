@@ -162,3 +162,47 @@ document.getElementById("year").textContent = new Date().getFullYear();
   show(0);
   schedule();
 })();
+
+
+// Microinteracciones de las tarjetas: entrada al desplazarse y brillo que sigue el cursor.
+(() => {
+  const cards = [...document.querySelectorAll(".service-card")];
+  if (!cards.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach((card, index) => {
+      card.classList.add("reveal-ready");
+      card.style.transitionDelay = (index % 3) * 75 + "ms";
+      observer.observe(card);
+    });
+  } else {
+    cards.forEach(card => card.classList.add("revealed"));
+  }
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
+    cards.forEach(card => {
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const rx = ((y / rect.height) - .5) * -3;
+        const ry = ((x / rect.width) - .5) * 3;
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        card.style.transform = "translateY(-7px) perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "50%");
+      });
+    });
+  }
+})();
