@@ -120,33 +120,45 @@ chatMessages.querySelectorAll(".quick-replies button").forEach(button => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-/* Carrusel automático: pausa al interactuar o cambiar de pestaña */
+/* Carrusel publicitario: rotación automática continua */
 (() => {
-  const slides = Array.from(document.querySelectorAll(".promo-slide"));
-  const dots = Array.from(document.querySelectorAll("#promoDots button"));
+  const slides = [...document.querySelectorAll(".promo-slide")];
+  const dots = [...document.querySelectorAll("#promoDots button")];
   const progress = document.getElementById("promoProgress");
   const banner = document.getElementById("publicidad");
   if (!slides.length || !dots.length || !banner || !progress) return;
+  const duration = 6500;
   let current = 0;
-  let timer = null;
-  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function stop() { window.clearInterval(timer); timer = null; progress.classList.remove("run"); }
+  let timer;
   function show(index) {
     current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => { slide.classList.toggle("is-active", i === current); slide.setAttribute("aria-hidden", String(i !== current)); });
-    dots.forEach((dot, i) => { dot.classList.toggle("active", i === current); if (i === current) dot.setAttribute("aria-current", "true"); else dot.removeAttribute("aria-current"); });
-    progress.classList.remove("run"); void progress.offsetWidth;
-    if (!paused && !document.hidden) progress.classList.add("run");
+    slides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle("is-active", active);
+      slide.setAttribute("aria-hidden", String(!active));
+    });
+    dots.forEach((dot, i) => {
+      const active = i === current;
+      dot.classList.toggle("active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+    progress.classList.remove("run");
+    void progress.offsetWidth;
+    progress.classList.add("run");
   }
-  function start() { stop(); if (paused || document.hidden) return; progress.classList.add("run"); timer = window.setInterval(() => show(current + 1), 7000); }
-  function move(index) { show(index); start(); }
+  function schedule() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { show(current + 1); schedule(); }, duration);
+  }
+  function move(index) { show(index); schedule(); }
   document.getElementById("promoPrev").addEventListener("click", () => move(current - 1));
   document.getElementById("promoNext").addEventListener("click", () => move(current + 1));
   dots.forEach((dot, i) => dot.addEventListener("click", () => move(i)));
-  banner.addEventListener("mouseenter", () => { paused = true; stop(); });
-  banner.addEventListener("mouseleave", () => { paused = false; start(); });
-  banner.addEventListener("focusin", () => { paused = true; stop(); });
-  banner.addEventListener("focusout", event => { if (!banner.contains(event.relatedTarget)) { paused = false; start(); } });
-  document.addEventListener("visibilitychange", start);
-  show(0); start();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) window.clearTimeout(timer);
+    else schedule();
+  });
+  show(0);
+  schedule();
 })();
