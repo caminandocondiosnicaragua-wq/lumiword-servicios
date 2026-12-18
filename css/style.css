@@ -61,3 +61,70 @@
 @media(max-width:900px){.promo-slide{grid-template-columns:1fr  .9fr;gap:15px;padding-left:7%;padding-right:7%}.promo-art{transform:scale(.92)}.promo-copy h1{font-size:clamp(38px,5.5vw,56px)}}
 @media(max-width:700px){.promo-banner{height:560px;min-height:560px}.promo-slide{grid-template-columns:1fr;padding:42px 42px 92px;align-content:start;gap:0}.promo-copy{max-width:100%}.promo-kicker{font-size:8px;margin-bottom:15px}.promo-copy h1{font-size:clamp(36px,9vw,48px);letter-spacing:-1.8px;margin-bottom:13px}.promo-copy p{font-size:12px;line-height:1.65;margin-bottom:17px;max-width:95%}.promo-cta{padding:12px 15px;font-size:10px}.promo-art{position:absolute;right:5%;bottom:25px;width:68%;height:235px;min-height:0;opacity:.95;transform:scale(.82);transform-origin:bottom right}.promo-art:after{width:230px;height:230px}.promo-index{right:43px;bottom:31px;font-size:9px}.promo-dots{left:42px;bottom:32px}.promo-prev{left:8px}.promo-next{right:8px}.promo-arrow{width:31px;height:31px;font-size:21px}.service-marquee{height:54px}.marquee-label{padding:0 11px;font-size:7px;letter-spacing:.8px}.marquee-track{gap:18px;animation-duration:19s}.marquee-track span{font-size:9px;letter-spacing:.8px}}
 @media(prefers-reduced-motion:reduce){.promo-slide{transition:none}}
+
+
+/* Tarjetas de servicios: profundidad, brillo dinámico y entrada progresiva */
+.services-grid{gap:18px}
+.service-card{
+  --mx:50%;--my:50%;
+  min-height:278px;
+  padding:27px 25px 25px;
+  border-color:rgba(125,157,195,.16);
+  background:linear-gradient(145deg,rgba(19,37,62,.98),rgba(9,17,31,.98));
+  transform-style:preserve-3d;
+  will-change:transform;
+  isolation:isolate;
+}
+.service-card:before{
+  width:220px;height:220px;right:auto;top:auto;left:var(--mx);top:var(--my);
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(52,126,190,.23),rgba(217,181,109,.08) 38%,transparent 70%);
+  filter:blur(12px);opacity:0;transition:opacity .35s;
+  z-index:-1;
+}
+.service-card:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(135deg,rgba(243,217,157,.55),transparent 34%,rgba(74,137,194,.42) 70%,transparent);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.service-card:hover,.service-card:focus-within{
+  border-color:rgba(217,181,109,.5);
+  box-shadow:0 24px 55px rgba(0,0,0,.34),0 0 30px rgba(34,91,145,.12);
+}
+.service-card:hover:before,.service-card:focus-within:before,.service-card:hover:after,.service-card:focus-within:after{opacity:1}
+.service-icon{
+  width:51px;height:51px;border-radius:14px;font-size:25px;margin-bottom:22px;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.18);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s;
+}
+.service-card:hover .service-icon,.service-card:focus-within .service-icon{
+  transform:translateY(-5px) rotate(-7deg) scale(1.08);
+  background:linear-gradient(145deg,rgba(217,181,109,.24),rgba(35,91,145,.2));
+  box-shadow:0 10px 28px rgba(217,181,109,.12);
+}
+.service-tag{color:#b3c2d6;font-size:8px;letter-spacing:1.9px}
+.service-card h3{font-size:18px;transition:color .25s,transform .25s}
+.service-card:hover h3,.service-card:focus-within h3{color:var(--gold2);transform:translateX(3px)}
+.service-card p{font-size:12px;line-height:1.8;color:#aebacc}
+.service-detail{
+  display:inline-flex;align-items:center;gap:8px;margin-top:7px;
+  padding:9px 0;border-bottom:1px solid rgba(217,181,109,.3);
+  transition:gap .25s,border-color .25s,color .25s;
+}
+.service-detail span{display:inline-block;transition:transform .25s}
+.service-detail:hover{gap:14px;border-color:var(--gold2);color:#fff}
+.service-detail:hover span{transform:translate(3px,-3px)}
+.service-card.reveal-ready{opacity:0;transform:translateY(24px) scale(.985)}
+.service-card.revealed{opacity:1;transform:translateY(0) scale(1);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s}
+.service-card[hidden]{display:none}
+@media(max-width:700px){
+  .services-grid{gap:12px}
+  .service-card{min-height:0;padding:23px 21px}
+  .service-card.reveal-ready{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .service-card,.service-icon,.service-detail{transition:none!important}
+  .service-card.reveal-ready{opacity:1;transform:none}
+}
