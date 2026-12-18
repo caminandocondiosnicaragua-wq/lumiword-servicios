@@ -120,3 +120,33 @@ chatMessages.querySelectorAll(".quick-replies button").forEach(button => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+/* Carrusel automático: pausa al interactuar o cambiar de pestaña */
+(() => {
+  const slides = Array.from(document.querySelectorAll(".promo-slide"));
+  const dots = Array.from(document.querySelectorAll("#promoDots button"));
+  const progress = document.getElementById("promoProgress");
+  const banner = document.getElementById("publicidad");
+  if (!slides.length || !dots.length || !banner || !progress) return;
+  let current = 0;
+  let timer = null;
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function stop() { window.clearInterval(timer); timer = null; progress.classList.remove("run"); }
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.classList.toggle("is-active", i === current); slide.setAttribute("aria-hidden", String(i !== current)); });
+    dots.forEach((dot, i) => { dot.classList.toggle("active", i === current); if (i === current) dot.setAttribute("aria-current", "true"); else dot.removeAttribute("aria-current"); });
+    progress.classList.remove("run"); void progress.offsetWidth;
+    if (!paused && !document.hidden) progress.classList.add("run");
+  }
+  function start() { stop(); if (paused || document.hidden) return; progress.classList.add("run"); timer = window.setInterval(() => show(current + 1), 7000); }
+  function move(index) { show(index); start(); }
+  document.getElementById("promoPrev").addEventListener("click", () => move(current - 1));
+  document.getElementById("promoNext").addEventListener("click", () => move(current + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => move(i)));
+  banner.addEventListener("mouseenter", () => { paused = true; stop(); });
+  banner.addEventListener("mouseleave", () => { paused = false; start(); });
+  banner.addEventListener("focusin", () => { paused = true; stop(); });
+  banner.addEventListener("focusout", event => { if (!banner.contains(event.relatedTarget)) { paused = false; start(); } });
+  document.addEventListener("visibilitychange", start);
+  show(0); start();
+})();
