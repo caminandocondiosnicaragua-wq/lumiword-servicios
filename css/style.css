@@ -128,3 +128,76 @@
   .service-card,.service-icon,.service-detail{transition:none!important}
   .service-card.reveal-ready{opacity:1;transform:none}
 }
+
+
+/* Identidad visual ampliada: escaparate luminoso y galería de plantillas */
+.main-nav{gap:clamp(14px,2vw,28px);font-weight:700}
+.main-nav>a:not(.nav-cta){padding:12px 0;position:relative}
+.main-nav>a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--gold2);transition:right .25s}
+.main-nav>a:not(.nav-cta):hover:after{right:0}
+.promo-cards{background:radial-gradient(ellipse at 76% 48%,rgba(26,85,137,.75),transparent 48%),linear-gradient(112deg,#071326,#102d50)}
+.art-cards{display:flex;align-items:center;justify-content:center;gap:0;min-height:350px;position:relative}
+.business-card-mock{width:300px;height:184px;border-radius:13px;padding:25px;position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(135deg,#0a1427,#17365a);border:1px solid rgba(243,217,157,.75);box-shadow:0 25px 65px rgba(0,0,0,.45),0 0 28px rgba(217,181,109,.13);transform:rotate(-9deg);z-index:2}
+.business-card-mock:before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,181,109,.32);border-radius:8px}
+.business-card-mock .mock-monogram{color:var(--gold2);font:800 25px var(--display);border:1px solid var(--gold);padding:5px 9px;border-radius:7px;margin-bottom:9px}
+.business-card-mock>b{font:800 24px var(--display);color:#fff}
+.business-card-mock small{color:var(--gold2);font-size:9px;letter-spacing:3px;margin-top:4px}
+.business-card-mock i{font-style:normal;font-size:8px;letter-spacing:1.5px;color:#b9c7d8;margin-top:18px}
+.business-card-mock.mock-back{transform:translate(85px,74px) rotate(9deg);background:linear-gradient(135deg,#f8f5ed,#d9d2c4);color:#17253a;z-index:1;align-items:flex-end;text-align:right}
+.business-card-mock.mock-back>b{color:#17253a;font-size:20px}.business-card-mock.mock-back small{color:#9c7539}.business-card-mock.mock-back i{color:#45536a}
+.template-section{padding:105px 0 112px;background:radial-gradient(ellipse at 50% 0,rgba(22,61,102,.42),transparent 60%),linear-gradient(180deg,#091426,#0b1424);border-top:1px solid rgba(217,181,109,.18);border-bottom:1px solid rgba(217,181,109,.16)}
+.template-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
+.template-filters{display:flex;flex-wrap:wrap;gap:8px}
+.template-filter{padding:9px 15px;border:1px solid rgba(255,255,255,.14);border-radius:30px;background:rgba(11,24,42,.7);color:#c2ccda;font-size:11px;cursor:pointer;transition:.25s}
+.template-filter:hover,.template-filter.active{background:linear-gradient(110deg,#b98740,#f0d99f);border-color:#f3d99d;color:#111827;box-shadow:0 5px 20px rgba(217,181,109,.16)}
+.template-count{font-size:10px;color:#8fa0b6;white-space:nowrap}
+.template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.template-card{padding:12px;border:1px solid rgba(140,170,205,.2);border-radius:15px;background:linear-gradient(145deg,rgba(20,39,65,.96),rgba(8,17,31,.98));box-shadow:0 14px 35px rgba(0,0,0,.22);transition:transform .3s,border-color .3s,box-shadow .3s}
+.template-card:hover{transform:translateY(-7px);border-color:rgba(243,217,157,.65);box-shadow:0 24px 48px rgba(0,0,0,.34),0 0 25px rgba(217,181,109,.1)}
+.template-card[hidden]{display:none}
+.template-preview{height:190px;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;perspective:700px}
+.template-preview:before{content:"VISTA PREVIA · ANVERSO Y REVERSO";position:absolute;left:12px;top:10px;z-index:4;font-size:7px;letter-spacing:1.2px;color:rgba(255,255,255,.62)}
+.template-front,.template-back{position:absolute;width:66%;height:105px;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;box-shadow:0 12px 25px rgba(0,0,0,.3);transition:transform .35s}
+.template-front{z-index:2;transform:translate(-13px,-4px) rotate(-7deg)}
+.template-back{z-index:1;transform:translate(30px,24px) rotate(7deg);opacity:.95}
+.template-card:hover .template-front{transform:translate(-22px,-8px) rotate(-9deg)}
+.template-card:hover .template-back{transform:translate(40px,29px) rotate(9deg)}
+.template-front b,.template-back b{font:800 16px var(--display);letter-spacing:-.5px}
+.template-front small,.template-back small{font-size:6px;letter-spacing:1.1px;margin-top:5px}
+.template-front i,.template-back i{font-style:normal;font-size:6px;letter-spacing:1px;margin-top:10px}
+.template-emblem,.leaf-mark,.tech-mark,.cross-mark,.creative-mark,.minimal-mark{font-size:20px;margin-bottom:3px}
+.card-elegant{background:radial-gradient(circle at 20% 15%,#80602c,transparent 40%),linear-gradient(140deg,#111827,#26354b)}
+.card-elegant .template-front{background:linear-gradient(135deg,#101827,#263a57);color:#f4d99d;border:1px solid #c49b55}.card-elegant .template-back{background:#f4f0e7;color:#202a39}.card-elegant .template-back small{color:#7b6543}
+.card-natural{background:radial-gradient(circle at 80% 15%,#b8c99e,transparent 45%),linear-gradient(140deg,#526d4c,#d9dfc9)}
+.card-natural .template-front{background:#f4f4e9;color:#536c46;border:1px solid #b6c89c}.card-natural .template-back{background:#3d5942;color:#f5f2e8}.card-natural .template-back small{color:#d3dfc1}
+.card-tech{background:radial-gradient(circle at 80% 15%,#0878a7,transparent 45%),linear-gradient(140deg,#071b32,#102d51)}
+.card-tech .template-front{background:linear-gradient(135deg,#06172c,#123d61);color:#e2f6ff;border:1px solid #28b8e8}.card-tech .template-emblem,.card-tech .tech-mark{color:#41c9f4}.card-tech .template-front small{color:#58d8f5}.card-tech .template-back{background:#eaf4f7;color:#123047}
+.card-ministerial{background:radial-gradient(circle at 50% 0,#e7c77b,transparent 48%),linear-gradient(140deg,#1e3651,#101a2c)}
+.card-ministerial .template-front{background:linear-gradient(145deg,#f3e4bf,#fff9e9);color:#42546b;border:1px solid #d3ad62}.card-ministerial .cross-mark{color:#b28a3d}.card-ministerial .template-back{background:#263e57;color:#fff}.card-ministerial .template-back small{color:#ecd39d}
+.card-creative{background:linear-gradient(135deg,#f3a2c1,#f6d26c 45%,#7cc9d6)}
+.card-creative .template-front{background:linear-gradient(135deg,#fff,#fff2df);color:#512e65;border:1px solid #fff}.card-creative .creative-mark{color:#e65e92}.card-creative .template-back{background:#593e79;color:#fff}.card-creative .template-back small{color:#f8c9dc}
+.card-minimal{background:linear-gradient(135deg,#dce1e7,#9da9b5)}
+.card-minimal .template-front{background:#fff;color:#17212d;border:1px solid #c6cbd1}.card-minimal .template-back{background:#202a35;color:#fff}.card-minimal .template-back small{color:#c5d0db}
+.template-info{display:flex;justify-content:space-between;align-items:center;padding:14px 3px 12px}
+.template-info b,.template-info small{display:block}.template-info b{font:700 14px var(--display);color:#f5f2eb}.template-info small{font-size:9px;color:#93a2b6;margin-top:5px}
+.template-tag{padding:5px 8px;border:1px solid rgba(217,181,109,.25);border-radius:20px;color:var(--gold2);font-size:8px}
+.template-actions{display:flex;gap:8px}
+.template-actions button{flex:1;padding:10px 8px;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
+.template-view{border:1px solid rgba(255,255,255,.2);background:transparent;color:#e3eaf3}
+.template-view:hover{border-color:var(--gold);color:var(--gold2)}
+.template-select{border:1px solid #e3bd70;background:linear-gradient(110deg,#c99a4e,#f3d99d);color:#101827}
+.template-select:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.template-disclaimer{margin:22px 0 0;color:#8495ab;font-size:10px;line-height:1.7}
+.template-modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(1,5,12,.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.template-modal-backdrop.open{display:flex}
+.template-modal{position:relative;width:min(620px,100%);padding:30px;border:1px solid rgba(217,181,109,.4);border-radius:18px;background:linear-gradient(145deg,#132642,#080f1d);box-shadow:0 30px 90px #000}
+.template-modal h2{font-size:27px;margin:12px 0 20px}
+.template-modal-art{height:260px;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}
+.template-modal-art .template-front,.template-modal-art .template-back{width:62%;height:150px;padding:25px}
+.template-modal-art .template-front b,.template-modal-art .template-back b{font-size:25px}
+.template-modal-art .template-front small,.template-modal-art .template-back small{font-size:10px}
+.template-modal-art .template-front i,.template-modal-art .template-back i{font-size:9px}
+.template-modal p{margin:16px 0;color:#9eacc0;font-size:11px}
+@media(max-width:900px){.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.template-toolbar{align-items:flex-start;flex-direction:column}.template-count{align-self:flex-end}}
+@media(max-width:700px){.art-cards{position:absolute;right:0;bottom:5px;width:100%;height:230px;min-height:0;transform:scale(.72);transform-origin:bottom right}.business-card-mock{width:260px;height:155px}.template-section{padding:75px 0}.template-grid{grid-template-columns:1fr;gap:14px}.template-preview{height:205px}.template-filters{gap:6px}.template-filter{padding:8px 11px;font-size:10px}.template-modal{padding:22px}.template-modal-art{height:210px}}
+@media(prefers-reduced-motion:reduce){.template-card,.template-front,.template-back,.template-select{transition:none}}
