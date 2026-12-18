@@ -206,3 +206,73 @@ document.getElementById("year").textContent = new Date().getFullYear();
     });
   }
 })();
+
+
+/* Galería de tarjetas de presentación: filtros, vista ampliada y selección */
+(() => {
+  const grid = document.getElementById("templateGrid");
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll(".template-card")];
+  const filters = [...document.querySelectorAll(".template-filter")];
+  const count = document.getElementById("templateCount");
+  const modal = document.getElementById("templateModal");
+  const modalTitle = document.getElementById("templateModalTitle");
+  const modalArt = document.getElementById("templateModalArt");
+  const modalCode = document.getElementById("templateModalCode");
+  const choose = document.getElementById("templateModalChoose");
+  let activeCode = "";
+  const names = {
+    "LWC-TAR-001":"Elegante","LWC-TAR-002":"Natural","LWC-TAR-003":"Tecnológico",
+    "LWC-TAR-004":"Ministerial","LWC-TAR-005":"Creativo","LWC-TAR-006":"Minimalista"
+  };
+  function filter(style) {
+    let visible = 0;
+    cards.forEach(card => {
+      const show = style === "all" || card.dataset.style === style;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = visible.toString().padStart(2,"0") + " diseños de muestra";
+    filters.forEach(button => {
+      const active = button.dataset.style === style;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+  }
+  filters.forEach(button => button.addEventListener("click",() => filter(button.dataset.style)));
+  function openPreview(code) {
+    const card = cards.find(item => item.dataset.template === code);
+    if (!card) return;
+    activeCode = code;
+    const preview = card.querySelector(".template-preview");
+    modalTitle.textContent = "Estilo " + names[code];
+    modalCode.textContent = "Código de plantilla: " + code + ". Muestra ilustrativa; los datos se sustituyen por los del cliente.";
+    modalArt.className = "template-modal-art " + [...preview.classList].filter(c => c !== "template-preview").join(" ");
+    modalArt.innerHTML = preview.innerHTML;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+  }
+  function closePreview() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+  }
+  function selectTemplate(code) {
+    const service = document.getElementById("serviceSelect");
+    const details = document.getElementById("projectDetails");
+    if (service) service.value = "Tarjetas de presentación";
+    if (details) details.value = "Plantilla seleccionada: " + code + " (" + names[code] + "). Deseo personalizarla con mis datos.";
+    closePreview();
+    document.getElementById("cotizar").scrollIntoView({behavior:"smooth"});
+    window.setTimeout(() => document.getElementById("clientName")?.focus({preventScroll:true}),500);
+  }
+  grid.addEventListener("click",event => {
+    const view = event.target.closest("[data-view]");
+    const select = event.target.closest("[data-select]");
+    if (view) openPreview(view.dataset.view);
+    if (select) selectTemplate(select.dataset.select);
+  });
+  document.getElementById("templateModalClose").addEventListener("click",closePreview);
+  modal.addEventListener("click",event => {if(event.target === modal) closePreview();});
+  choose.addEventListener("click",() => selectTemplate(activeCode));
+  document.addEventListener("keydown",event => {if(event.key === "Escape") closePreview();});
+})();
